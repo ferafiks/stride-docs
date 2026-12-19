@@ -1,15 +1,60 @@
 # Composition
 
-<span class="badge text-bg-primary">Beginner</span>
-<span class="badge text-bg-success">Programmer</span>
-
 In addition to the inheritance system, SDSL introduces the concept of **composition**. A composition is a member whose type is another shader class. It's defined the same way as variables.
 
-You can compose with an instance of the desired shader class or an instance of a shader class that inherits from the desired one.
+You can compose with an instance of the desired shader class or an instance of a shader class that inherits from it.
+
+```sdsl
+shader Example
+{
+    compose ComputeColor shaderA;
+    compose ComputeColor shaderB;
+    float t;
+
+    public override float4 BlendComputeColors)
+    {
+        float4 valA = shaderA.Compute();
+        float4 ValB = shaderB.Compute();
+        return lerp(valA, valB, t);
+    }
+};
+```
+
+## How to create compositions
+
+1. Compositions are defined **in the root of the `shader` class**, similarly to variables that you would typically expose in code.
+2. Compositions are defined **using the structure `compose <NameOfShader> <NameOfComposition>`**.
+
+```sdsl
+shader Example : ShaderBase
+{
+    compose ShaderBase shader;
+};
+```
+
+## Setting compositions in Game Studio
+
+If you are using your shader on a material, you can set their compositions using the **I FORGOT THE NAME OF IT** property.
+
+1. Find the shader on the material in the **Property grid**.
+
+    TODO: IMAGE
+
+2. Locate the **I FORGOT THE NAME OF IT** property, press the ➕ icon and write the name of the composition value you want to set.
+
+    TODO: IMAGE
+
+3. Set the type of shader you want to use on it.
+
+    TODO: IMAGE
+
+## Setting compositions in code
+
+TODO: FIGURE THAT OUT
 
 ## Example code
 
-```cs
+```sdsl
 shader CompositionBase
 {
     float4 Compute()
@@ -247,4 +292,4 @@ This behavior is useful when you want to repeat a simple function but with diffe
     - [Shader classes, mixins, and inheritance](shader-classes-mixins-and-inheritance.md)
     - [Templates](templates.md)
     - [Shader stage input/output automatic management](automatic-shader-stage-input-output.md)
-    - [Shader stages](shader-stages.md)
+	- [Shader stages](shader-stages.md)
