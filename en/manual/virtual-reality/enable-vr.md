@@ -27,7 +27,7 @@ This page explains how to add support for VR headsets to your game, through Open
 
     ![VR settings](media/vr-settings.png)
 
-5. Next to **Required APIs**, click ![Green plus button](~/manual/game-studio/media/green-plus-icon.png) (**Add**).
+5. Next to **Required APIs**, click ➕ (**Add**).
 
     Game Studio adds a new API to the list.
 
