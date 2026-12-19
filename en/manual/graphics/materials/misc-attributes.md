@@ -85,4 +85,4 @@ For details, see [clear-coat shading](clear-coat-shading.md).
 * [Material layers](material-layers.md)
 * [Material slots](material-slots.md)
 * [Materials for developers](materials-for-developers.md)
-* [Custom shaders](../effects-and-shaders/custom-shaders.md)
+* [Material shaders](../../shaders/types-of-shader/material-shaders/index.md)
